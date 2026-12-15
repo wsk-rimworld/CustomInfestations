@@ -3,20 +3,20 @@ using Verse;
 using XmlExtensions;
 using XmlExtensions.Action;
 
-namespace CustomInfestations; 
+namespace CustomInfestations;
 
 public static class Extensions {
-    public static T? ParseAs<T>(this string str) where T : struct {
-        return GenericHelper<T>.TryParse(str, out var value) ? value : default(T?);
-    }
-    public static T ParseAs<T>(this string str, T defaultValue) {
-        return GenericHelper<T>.TryParse(str, out var value) ? value : defaultValue;
-    }
+    public static T? ParseAs<T>(this string str) where T : struct =>
+        GenericHelper<T>.TryParse(str, out var value) ? value : default(T?);
 
-    private static class GenericHelper<T> {
+    public static T ParseAs<T>(this string str, T defaultValue) =>
+        GenericHelper<T>.TryParse(str, out var value) ? value : defaultValue;
+
+    static class GenericHelper<T> {
         public delegate bool TryParseFunc(string str, out T result);
 
         static TryParseFunc _tryParse;
+
         public static TryParseFunc TryParse {
             get {
                 return _tryParse ??= Delegate.CreateDelegate(
@@ -31,29 +31,9 @@ public static class Extensions {
 
 [StaticConstructorOnStartup]
 static class Settings {
-
     const string ModIdentifier = "whitespacekilla.infestations";
 
-    delegate bool TryParseHandler<T>(string value, out T result);
-    
-    static string GetDefaultSetting(string key) {
-        try
-        {
-            return SettingsManager.GetDefaultValue(ModIdentifier, key);
-        }
-        catch
-        {
-            return (string) null;
-        }
-    }
-    
-    static T SafeGetSetting<T>(string settingName) where T : struct {
-        var attemptedValue = SettingsManager.GetSetting(ModIdentifier, settingName);
-        var attemptedDefaultValue = GetDefaultSetting(settingName);
-        var defaultValue = attemptedDefaultValue.ParseAs<T>() ?? new T();
-        var value = attemptedValue.ParseAs<T>(defaultValue);
-        return value;
-    }
+    static Settings() { Initialize(); }
 
     public static bool ForbidOnBuildings { get; private set; }
     public static int MinimumDistanceToColonyBuilding { get; private set; }
@@ -65,6 +45,19 @@ static class Settings {
     public static float SafeTemperatureRangeMin { get; private set; }
     public static float SafeTemperatureRangeMax { get; private set; }
     public static float MinimumScore { get; private set; }
+
+    static string GetDefaultSetting(string key) {
+        try { return SettingsManager.GetDefaultValue(ModIdentifier, key); }
+        catch { return null; }
+    }
+
+    static T SafeGetSetting<T>(string settingName) where T : struct {
+        var attemptedValue = SettingsManager.GetSetting(ModIdentifier, settingName);
+        var attemptedDefaultValue = GetDefaultSetting(settingName);
+        var defaultValue = attemptedDefaultValue.ParseAs<T>() ?? new T();
+        var value = attemptedValue.ParseAs(defaultValue);
+        return value;
+    }
 
     public static void Initialize() {
         ForbidOnBuildings = SafeGetSetting<bool>("ForbidOnBuildings");
@@ -79,9 +72,7 @@ static class Settings {
         MinimumScore = SafeGetSetting<float>("MinimumScore");
     }
 
-    static Settings() {
-        Initialize();
-    }
+    delegate bool TryParseHandler<T>(string value, out T result);
 }
 
 public class ResetSettings : ActionContainer {
