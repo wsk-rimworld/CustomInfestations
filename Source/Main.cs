@@ -10,6 +10,7 @@ namespace CustomInfestations
         static Main()
         {
             var harmony = new Harmony("com.github.harmony.rimworld.whitespacekilla.custominfestations");
+            VfeInsectoids2.Detect();
             harmony.PatchAll(Assembly.GetExecutingAssembly());
         }
     }

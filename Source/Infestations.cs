@@ -152,6 +152,8 @@ public static class MyInfestationCellFinder {
         Dictionary<Region, float> ___regionsDistanceToUnroofed,
         ref float __result
     ) {
+        if (VfeInsectoids2.IsInfested(map))
+            return true; // leave the score to VFE Insectoids 2's own prefix
         const bool continueExecution = false;
         __result = GetScoreAtInternal(cell, map, ___distToColonyBuilding, ___closedAreaSize, ___regionsDistanceToUnroofed);
         return continueExecution; // skip execution
@@ -163,7 +165,9 @@ public static class MyInfestationCellFinder {
         ByteGrid ___distToColonyBuilding,
         ByteGrid ___closedAreaSize,
         Dictionary<Region, float> ___regionsDistanceToUnroofed
-    ) { 
+    ) {
+            if (VfeInsectoids2.IsInfested(Find.CurrentMap))
+                return true; // vanilla's overlay calls GetScoreAt, which VFE Insectoids 2 scores here
             if (DebugViewSettings.drawInfestationChance && Time.frameCount % 60 == 0)
             {
                 var currentMap = Find.CurrentMap;
