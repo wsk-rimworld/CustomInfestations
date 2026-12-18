@@ -2,6 +2,7 @@
 <ModMetaData>
   <name>Custom Infestations</name>
   <author>whitespacekilla</author>
+  <modVersion>1.0.0</modVersion>
   <supportedVersions>
     <li>1.4</li>
     <li>1.7</li>
@@ -30,10 +31,10 @@ Optimized the performance of the "Draw Infestation Chance" debug option. It was 
 Fixed significant bugs in the "Draw Infestation Chance" debug option. It was not updating the render infestation chance for cells that no longer had any infestation chance.
 
 [h2]Compatibility[/h2]
-This mod uses Harmony to replace InfestationCellFinder.GetScoreAt, InfestationCellFinder.DebugDraw, and prefix CompSpawnerHives.CanSpawnHiveAt. It may conflict with other mods that do the same. Those methods have not changed in several versions of RimWorld so I would expect this mod to continue to work through updates.
+This mod uses Harmony to replace InfestationCellFinder.GetScoreAt, InfestationCellFinder.DebugDraw, and prefix CompSpawnerHives.CanSpawnHiveAt. It may conflict with other mods that do the same. On VFE Insectoids 2 infested maps, its own infestation scoring takes precedence; hive placement restrictions still apply.
 
 [h2]Source Code[/h2]
-[url=https://github.com/marr75/CustomInfestations]Available on github[/url]</description>
+[url=https://github.com/wsk-rimworld/CustomInfestations]Available on github[/url]</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

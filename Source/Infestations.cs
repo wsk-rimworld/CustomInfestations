@@ -95,7 +95,7 @@ public static class MyInfestationCellFinder {
         if (brightnessFactor <= 0) { return 0f; }
 
         var mountainFactor = GetMountainousnessScoreAt(cell, map);
-        if (mountainFactor <= 0) { return 0f; }
+        if (mountainFactor < 0.17f) { return 0f; }
 
         var cardinalDistanceToOpening = StraightLineDistToUnroofed(cell, map);
         var regionalDistanceToOpeningFactor = Mathf.Pow(
@@ -117,7 +117,7 @@ public static class MyInfestationCellFinder {
             * brightnessFactor
             * temperatureFactor;
 
-        return score < Settings.MinimumScore ? 0f : score;
+        return score < Settings.MinimumScore ? 0f : Mathf.Pow(score, 1.2f);
     }
 
     [HarmonyPrefix, HarmonyPatch("GetScoreAt")]
@@ -170,7 +170,7 @@ public static class MyInfestationCellFinder {
                         ),
                     }
                 )
-                .Where(cs => cs.Score > Settings.MinimumScore)
+                .Where(cs => cs.Score > 0f)
                 .ToArray();
             var maxScore = scores.NullOrEmpty() ? 0 : scores.Max(cs => cs.Score);
 
@@ -181,7 +181,7 @@ public static class MyInfestationCellFinder {
                         0.0f,
                         1f,
                         GenMath.LerpDouble(
-                            Settings.MinimumScore,
+                            Mathf.Pow(Settings.MinimumScore, 1.2f),
                             maxScore,
                             0.0f,
                             1f,

@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0]
+
+- Restore the vanilla mountainousness cutoff and scoring weights while keeping existing score settings on their original scale.
 
 - Loads on RimWorld 1.7 again. The colony-building distance grid moved from `InfestationCellFinder` to `CellFinderUtility`, so the missing reverse-patch target stopped every patch from applying. Patches now apply one class at a time, so one failure no longer sinks the rest.
 
