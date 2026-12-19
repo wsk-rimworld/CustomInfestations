@@ -2,9 +2,10 @@
 <ModMetaData>
   <name>Custom Infestations</name>
   <author>whitespacekilla</author>
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.1.0</modVersion>
   <supportedVersions>
     <li>1.4</li>
+    <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
   <packageId>whitespacekilla.CustomInfestations</packageId>
@@ -14,9 +15,10 @@ I had a few separate infestation mods with different approaches installed. None 
 [h2]Available Options[/h2]
 - Forbid infestations on buildings.
 - Forbid infestations on any terrain matching "NoInfestation" tag, with options to apply tag to "hardy" vanilla flooring. Easy patching for modded flooring.
-- Customize the minimum distance from a colony building.
+- Customize the maximum distance from a colony building.
 - Customize the smallest enclosed area.
 - Customize the minimum "Infestation Score" considered.
+- Customize how mountainous the surroundings must be.
 - Customize the light level at which infestations are possible.
 - Customize the light level  at which infestations are possible but less likely.
 - Customize the minimum and maximum temperature an infestation can spawn.
@@ -53,4 +55,7 @@ This mod uses Harmony to replace InfestationCellFinder.GetScoreAt, InfestationCe
     <li>brrainz.harmony</li>
     <li>imranfish.xmlextensions</li>
   </loadAfter>
+  <incompatibleWith>
+    <li>local.custominfestations.continued</li>
+  </incompatibleWith>
 </ModMetaData>
