@@ -3,7 +3,7 @@
     <WorkspaceBuildDir>$(MSBuildThisFileDirectory)..\..\_workspace\build\</WorkspaceBuildDir>
     <ModRoot>$(MSBuildThisFileDirectory)</ModRoot>
     <!-- Outside Source/, so each game version restores and compiles on its own. -->
-    <BaseIntermediateOutputPath Condition="'$(GameVersionFolder)'!='' and '$(GameVersionFolder)'!='1.7'">$(ModRoot)obj\$(GameVersionFolder)\</BaseIntermediateOutputPath>
+    <BaseIntermediateOutputPath Condition="'$(GameVersionFolder)'=='1.6'">$(ModRoot)obj\$(GameVersionFolder)\</BaseIntermediateOutputPath>
   </PropertyGroup>
   <Import Project="$(WorkspaceBuildDir)RimWorld.Mod.props" Condition="Exists('$(WorkspaceBuildDir)RimWorld.Mod.props')" />
   <Target Name="RequireWorkspace" BeforeTargets="PrepareForBuild" Condition="!Exists('$(WorkspaceBuildDir)RimWorld.Mod.props')">

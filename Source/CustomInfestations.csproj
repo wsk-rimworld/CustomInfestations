@@ -4,8 +4,8 @@
     <RootNamespace>CustomInfestations</RootNamespace>
     <Version>1.1.0</Version>
   </PropertyGroup>
-  <!-- Older game versions: -p:GameVersionFolder=1.6 writes that version's committed DLL. -->
-  <PropertyGroup Condition="'$(GameVersionFolder)'!='1.7'">
+  <!-- -p:GameVersionFolder=1.6 writes the committed 1.6 DLL. -->
+  <PropertyGroup Condition="'$(GameVersionFolder)'=='1.6'">
     <TargetFramework>net472</TargetFramework>
     <OutputPath>$(ModRoot)$(GameVersionFolder)\Assemblies\</OutputPath>
     <DebugType>none</DebugType>
@@ -13,14 +13,6 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <DefaultItemExcludes>$(DefaultItemExcludes);obj/**</DefaultItemExcludes>
   </PropertyGroup>
-  <ItemGroup Condition="'$(GameVersionFolder)'=='1.4'">
-    <PackageReference Update="Krafs.Rimworld.Ref" Version="1.4.3901" />
-    <PackageReference Remove="Lib.Harmony.Ref" />
-    <PackageReference Include="Lib.Harmony" Version="2.2.2" PrivateAssets="all" ExcludeAssets="runtime" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(GameVersionFolder)'!='1.4'">
-    <Compile Remove="MovedSince14.cs" />
-  </ItemGroup>
   <ItemGroup Condition="'$(GameVersionFolder)'=='1.6'">
     <PackageReference Update="Krafs.Rimworld.Ref" Version="1.6.4871" />
     <PackageReference Update="Lib.Harmony.Ref" Version="2.4.3" />
