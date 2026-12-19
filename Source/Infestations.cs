@@ -60,7 +60,7 @@ public static class MyInfestationCellFinder {
         var inappropriateCell = distToColonyBuilding == null
             || closedAreaSize == null
             || regionsDistanceToUnroofed == null
-            || distToColonyBuilding[cell] > Settings.MinimumDistanceToColonyBuilding
+            || distToColonyBuilding[cell] > Settings.MaximumDistanceToColonyBuilding
             || !cell.Walkable(map)
             || cell.Fogged(map)
             || !cell.Roofed(map)

@@ -9,9 +9,6 @@ public static class Extensions {
     public static T? ParseAs<T>(this string str) where T : struct =>
         GenericHelper<T>.TryParse(str, out var value) ? value : default(T?);
 
-    public static T ParseAs<T>(this string str, T defaultValue) =>
-        GenericHelper<T>.TryParse(str, out var value) ? value : defaultValue;
-
     static class GenericHelper<T> {
         public delegate bool TryParseFunc(string str, out T result);
 
@@ -36,7 +33,7 @@ static class Settings {
     static Settings() { Initialize(); }
 
     public static bool ForbidOnBuildings { get; private set; }
-    public static int MinimumDistanceToColonyBuilding { get; private set; }
+    public static int MaximumDistanceToColonyBuilding { get; private set; }
     public static int SmallestClosedArea { get; private set; }
     public static float MaximumLightAttenuation { get; private set; }
     public static float BrightestLightClamp { get; private set; }
@@ -46,33 +43,22 @@ static class Settings {
     public static float SafeTemperatureRangeMax { get; private set; }
     public static float MinimumScore { get; private set; }
 
-    static string GetDefaultSetting(string key) {
-        try { return SettingsManager.GetDefaultValue(ModIdentifier, key); }
-        catch { return null; }
-    }
+    static T Read<T>(string settingName, T fallback) where T : struct =>
+        SettingsManager.GetSetting(ModIdentifier, settingName).ParseAs<T>() ?? fallback;
 
-    static T SafeGetSetting<T>(string settingName) where T : struct {
-        var attemptedValue = SettingsManager.GetSetting(ModIdentifier, settingName);
-        var attemptedDefaultValue = GetDefaultSetting(settingName);
-        var defaultValue = attemptedDefaultValue.ParseAs<T>() ?? new T();
-        var value = attemptedValue.ParseAs(defaultValue);
-        return value;
-    }
-
+    // Fallbacks match the defaults in SettingsMenuDef.xml.
     public static void Initialize() {
-        ForbidOnBuildings = SafeGetSetting<bool>("ForbidOnBuildings");
-        MinimumDistanceToColonyBuilding = SafeGetSetting<int>("MinimumDistanceToColonyBuilding");
-        SmallestClosedArea = SafeGetSetting<int>("SmallestClosedArea");
-        MaximumLightAttenuation = SafeGetSetting<float>("MaximumLightAttenuation");
-        BrightestLightClamp = SafeGetSetting<float>("BrightestLightClamp");
-        PossibleTemperatureRangeMin = SafeGetSetting<float>("PossibleTemperatureRangeMin");
-        PossibleTemperatureRangeMax = SafeGetSetting<float>("PossibleTemperatureRangeMax");
-        SafeTemperatureRangeMin = SafeGetSetting<float>("SafeTemperatureRangeMin");
-        SafeTemperatureRangeMax = SafeGetSetting<float>("SafeTemperatureRangeMax");
-        MinimumScore = SafeGetSetting<float>("MinimumScore");
+        ForbidOnBuildings = Read("ForbidOnBuildings", false);
+        MaximumDistanceToColonyBuilding = Read("MinimumDistanceToColonyBuilding", 30); // key predates the rename
+        SmallestClosedArea = Math.Min(Read("SmallestClosedArea", 2), byte.MaxValue); // the game's grid stops at 255
+        MaximumLightAttenuation = Read("MaximumLightAttenuation", 0.82f);
+        BrightestLightClamp = Read("BrightestLightClamp", 1f);
+        PossibleTemperatureRangeMin = Read("PossibleTemperatureRangeMin", -17f);
+        PossibleTemperatureRangeMax = Read("PossibleTemperatureRangeMax", 1000f);
+        SafeTemperatureRangeMin = Read("SafeTemperatureRangeMin", -7f);
+        SafeTemperatureRangeMax = Read("SafeTemperatureRangeMax", 1000f);
+        MinimumScore = Read("MinimumScore", 5.3606532918f);
     }
-
-    delegate bool TryParseHandler<T>(string value, out T result);
 }
 
 public class ResetSettings : ActionContainer {

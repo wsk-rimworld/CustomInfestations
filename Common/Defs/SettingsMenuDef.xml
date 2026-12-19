@@ -52,31 +52,35 @@
         <defaultValue>false</defaultValue>
       </li>
       <li Class="XmlExtensions.Setting.GapLine"/>
-      <!-- Minimum Settings -->
+      <!-- Limit Settings -->
       <li Class="XmlExtensions.Setting.Text">
-        <text>Minimums</text>
+        <text>Limits</text>
         <anchor>Middle</anchor>
         <font>Medium</font>
       </li>
       <li Class="XmlExtensions.Setting.Numeric">
         <key>MinimumDistanceToColonyBuilding</key>
-        <label>Minimum distance to a colony building</label>
+        <label>Maximum distance to a colony building</label>
         <defaultValue>30</defaultValue>
         <min>0</min>
         <max>300</max>
+      </li>
+      <li Class="XmlExtensions.Setting.Text">
+        <text>255 or more removes the distance limit</text>
+        <font>Small</font>
       </li>
       <li Class="XmlExtensions.Setting.Numeric">
         <key>SmallestClosedArea</key>
         <label>Smallest enclosed area to consider</label>
         <defaultValue>2</defaultValue>
         <min>1</min>
-        <max>300</max>
+        <max>255</max>
       </li>
       <li Class="XmlExtensions.Setting.Slider">
         <key>MinimumScore</key>
         <label>Minimum score to consider - {MinimumScore}</label>
         <defaultValue>5.3606532918</defaultValue>
-        <decimals>1</decimals>
+        <decimals>2</decimals>
         <min>0</min>
         <max>100</max>
       </li>
