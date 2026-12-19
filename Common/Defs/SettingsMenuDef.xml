@@ -84,6 +84,18 @@
         <min>0</min>
         <max>100</max>
       </li>
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>MinimumMountainousness</key>
+        <label>Minimum mountainousness - {MinimumMountainousness}</label>
+        <defaultValue>0.17</defaultValue>
+        <decimals>2</decimals>
+        <min>0.0</min>
+        <max>1.0</max>
+      </li>
+      <li Class="XmlExtensions.Setting.Text">
+        <text>How much of the surrounding area must be mountain (0.17 is the game's own value). Lower values allow thinner mountain edges; thick roof is still required</text>
+        <font>Small</font>
+      </li>
       <li Class="XmlExtensions.Setting.GapLine"/>
       <!-- Lighting Settings -->
       <li Class="XmlExtensions.Setting.Text">

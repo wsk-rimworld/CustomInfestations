@@ -98,7 +98,7 @@ public static class MyInfestationCellFinder {
         if (brightnessFactor <= 0) { return 0f; }
 
         var mountainFactor = GetMountainousnessScoreAt(cell, map);
-        if (mountainFactor < 0.17f) { return 0f; }
+        if (mountainFactor < Settings.MinimumMountainousness) { return 0f; }
 
         var cardinalDistanceToOpening = StraightLineDistToUnroofed(cell, map);
         var regionalDistanceToOpeningFactor = Mathf.Pow(

@@ -42,6 +42,7 @@ static class Settings {
     public static float SafeTemperatureRangeMin { get; private set; }
     public static float SafeTemperatureRangeMax { get; private set; }
     public static float MinimumScore { get; private set; }
+    public static float MinimumMountainousness { get; private set; }
 
     static T Read<T>(string settingName, T fallback) where T : struct =>
         SettingsManager.GetSetting(ModIdentifier, settingName).ParseAs<T>() ?? fallback;
@@ -58,6 +59,7 @@ static class Settings {
         SafeTemperatureRangeMin = Read("SafeTemperatureRangeMin", -7f);
         SafeTemperatureRangeMax = Read("SafeTemperatureRangeMax", 1000f);
         MinimumScore = Read("MinimumScore", 5.3606532918f);
+        MinimumMountainousness = Read("MinimumMountainousness", 0.17f);
     }
 }
 
