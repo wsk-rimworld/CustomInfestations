@@ -2,9 +2,22 @@
   <PropertyGroup>
     <AssemblyName>CustomInfestations</AssemblyName>
     <RootNamespace>CustomInfestations</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
   </PropertyGroup>
+  <!-- Older game versions: -p:GameVersionFolder=1.6 writes that version's committed DLL. -->
+  <PropertyGroup Condition="'$(GameVersionFolder)'!='1.7'">
+    <TargetFramework>net472</TargetFramework>
+    <OutputPath>$(ModRoot)$(GameVersionFolder)\Assemblies\</OutputPath>
+    <DebugType>none</DebugType>
+    <Deploy>false</Deploy>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(GameVersionFolder)'=='1.6'">
+    <PackageReference Update="Krafs.Rimworld.Ref" Version="1.6.4871" />
+    <PackageReference Update="Lib.Harmony.Ref" Version="2.4.3" />
+  </ItemGroup>
   <ItemGroup>
-    <Reference Include="XmlExtensions" HintPath="$(WorkshopDir)\2574315206\1.7\Assemblies\XmlExtensions.dll" Private="false" WorkshopId="2574315206" />
+    <Reference Include="XmlExtensions" HintPath="$(WorkshopDir)\2574315206\$(GameVersionFolder)\Assemblies\XmlExtensions.dll" Private="false" WorkshopId="2574315206" />
   </ItemGroup>
 </Project>
