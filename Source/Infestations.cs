@@ -12,12 +12,19 @@ namespace CustomInfestations;
 public static class MyCompSpawnerHives {
     [HarmonyPostfix, HarmonyPatch("CanSpawnHiveAt")]
     static void PostCanSpawnHiveAt(IntVec3 c, Map map, ref bool __result) {
-        __result = __result
-            && (
-                !Settings.ForbidOnBuildings
-                || c.GetThingList(map).All(thing => thing.def.category != ThingCategory.Building)
-            )
-            && !map.terrainGrid.TerrainAt(c).HasTag("NoInfestation");
+        __result = __result && !IsForbidden(c, map);
+    }
+
+    internal static bool IsForbidden(IntVec3 cell, Map map) =>
+        map.terrainGrid.TerrainAt(cell).HasTag("NoInfestation")
+        || (Settings.ForbidOnBuildings && HasBuilding(cell, map));
+
+    static bool HasBuilding(IntVec3 cell, Map map) {
+        var things = cell.GetThingList(map);
+        for (var i = 0; i < things.Count; i++) {
+            if (things[i].def.category == ThingCategory.Building) { return true; }
+        }
+        return false;
     }
 }
 
@@ -50,26 +57,22 @@ public static class MyInfestationCellFinder {
         ByteGrid closedAreaSize,
         IReadOnlyDictionary<Region, float> regionsDistanceToUnroofed
     ) {
-        var region = cell.GetRegion(map);
-
         var inappropriateCell = distToColonyBuilding == null
-            || region == null
             || closedAreaSize == null
             || regionsDistanceToUnroofed == null
             || distToColonyBuilding[cell] > Settings.MinimumDistanceToColonyBuilding
             || !cell.Walkable(map)
             || cell.Fogged(map)
-            || CellHasBlockingThings(cell, map)
-            || (
-                Settings.ForbidOnBuildings
-                && cell.GetThingList(map).Any(thing => thing.def.category == ThingCategory.Building)
-            )
-            || map.terrainGrid.TerrainAt(cell).HasTag("NoInfestation")
             || !cell.Roofed(map)
             || !cell.GetRoof(map).isThickRoof
+            || CellHasBlockingThings(cell, map)
+            || MyCompSpawnerHives.IsForbidden(cell, map)
             || closedAreaSize[cell] < Settings.SmallestClosedArea;
 
         if (inappropriateCell) { return 0f; }
+
+        var region = cell.GetRegion(map);
+        if (region == null) { return 0f; }
 
         var temperature = cell.GetTemperature(map);
         if (temperature >= Settings.PossibleTemperatureRangeMax
