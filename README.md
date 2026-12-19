@@ -8,4 +8,4 @@ On VFE Insectoids 2 infested maps, its infestation scoring takes precedence; hiv
 
 ## Building for older game versions
 
-The 1.6 DLL is committed. After a source change, rebuild it with `dotnet build Source/CustomInfestations.csproj -c Release -p:GameVersionFolder=1.6`.
+The 1.4 and 1.6 DLLs are committed. After a source change, rebuild each one with `dotnet build Source/CustomInfestations.csproj -c Release -p:GameVersionFolder=1.6` (or `1.4`).

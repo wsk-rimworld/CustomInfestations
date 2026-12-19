@@ -3,6 +3,7 @@
 ## [1.1.0]
 
 - Supports RimWorld 1.6.
+- **RimWorld 1.4 default scoring changes.** The 1.4 version now has everything the 1.7 version has, and its default settings now match the 1.4 game. Before, thin mountain edges could get infestations the game would not allow, and the best cells were favoured less than in the game. Your saved settings are kept.
 - Fix the upper temperature limit: between the safe and possible maximums, hotter cells are now less likely instead of more likely.
 - New "Minimum mountainousness" setting. The default, 0.17, is the game's own value.
 - The setting called "Minimum distance to a colony building" was always a maximum, and now says so. Your saved value is kept.
