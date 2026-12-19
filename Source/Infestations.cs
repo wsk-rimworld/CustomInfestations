@@ -82,8 +82,8 @@ public static class MyInfestationCellFinder {
                     temperature
                 ),
                 (false, true) => Mathf.InverseLerp(
-                    Settings.SafeTemperatureRangeMax,
                     Settings.PossibleTemperatureRangeMax,
+                    Settings.SafeTemperatureRangeMax,
                     temperature
                 ),
                 _ => 1.0f,
